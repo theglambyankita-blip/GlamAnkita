@@ -36,7 +36,8 @@
     .sitenav-logo:hover { opacity: 0.85; color: var(--gold); }
     .sitenav-book { background: var(--gold); color: var(--white); border: none; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.78rem; padding: 0.55rem 1.2rem; border-radius: 4px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
     .sitenav-book:hover { background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(158,124,74,0.3); }
-    .sitenav-tabs { display: flex; border-top: 1px solid rgba(232,196,188,0.4); }
+    .sitenav-tabs { display: flex; border-top: 1px solid rgba(232,196,188,0.4); opacity: 1; max-height: 48px; overflow: hidden; transition: opacity 0.35s ease, max-height 0.35s ease; }
+    .sitenav-tabs.tabs-hidden { opacity: 0; max-height: 0; pointer-events: none; border-top-color: transparent; }
     .sitenav-tabs button { flex: 1; background: none; border: none; font-family: 'Nunito', sans-serif; font-size: 0.83rem; font-weight: 600; color: var(--text-dark); padding: 0.6rem 0.3rem; cursor: pointer; transition: color 0.2s, background 0.2s; }
     .sitenav-tabs button:hover { color: var(--gold-dark); background: rgba(247,233,208,0.3); }
     .sitenav-tabs button.active { color: var(--gold-dark); border-bottom: 3px solid var(--gold); background: rgba(247,233,208,0.2); }
@@ -460,7 +461,7 @@
 <div class="page active" id="page-home">
   <section style="padding:0;" class="hero">
     <div class="hero-left">
-      <div class="hero-pill" data-anim="up"><span class="dot"></span> Melbourne Makeup Artist</div>
+      <div class="hero-pill" data-anim="up" style="margin-top:1.5rem;"><span class="dot"></span> Melbourne Makeup Artist</div>
       <h1 class="hero-h1" data-anim="up" data-delay="100">Beauty That<br><em>Tells Your</em><br>Story</h1>
       <p class="hero-p" data-anim="up" data-delay="300">Professional makeup artistry tailored to you — from soft everyday glam to full bridal transformations.</p>
       <div class="hero-btns" data-anim="up" data-delay="400">
@@ -1005,6 +1006,8 @@
     bar.style.width = scrolled + '%';
     const nav = document.getElementById('sitenav');
     nav.classList.toggle('scrolled', window.scrollY > 20);
+    const tabs = document.getElementById('sitenav-tabs');
+    if (tabs) tabs.classList.toggle('tabs-hidden', window.scrollY > 60);
   });
 
   // ANIMATION TRIGGER
